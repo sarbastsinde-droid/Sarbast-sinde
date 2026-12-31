@@ -24,9 +24,8 @@
             color: var(--text);
             line-height: 1.8;
         }
-        /* سەرپەل دگەل باکگراوندێ ڕۆن و جوان */
         header {
-            background: linear-gradient(rgba(15, 23, 42, 0.42), rgba(15, 23, 42, 0.62)),
+            background: linear-gradient(rgba(15, 23, 42, 0.45), rgba(15, 23, 42, 0.65)),
                         url('background.jpeg') center/cover no-repeat;
             color: white;
             text-align: center;
@@ -39,7 +38,6 @@
             object-fit: cover;
             border-radius: 50%;
             background-color: #000000;
-            padding: 0;
             margin-bottom: 20px;
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
             border: 3px solid var(--accent);
@@ -97,7 +95,6 @@
         }
         .card h3 { color: var(--primary); margin-top: 0; font-weight: 700; }
 
-        /* دوگمەیێن فلترکرنا وێنان */
         .filter-buttons {
             display: flex;
             flex-wrap: wrap;
@@ -122,7 +119,6 @@
             color: white;
         }
 
-        /* جهێ تایبەت یێ وێنێن کاران */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -135,7 +131,6 @@
             overflow: hidden;
             box-shadow: 0 4px 14px rgba(0,0,0,0.09);
             cursor: pointer;
-            position: relative;
             transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
         .gallery-item:hover {
@@ -151,13 +146,11 @@
         }
         .gallery-item.hide { display: none; }
 
-        /* پەنجەرەیا مەزنکرنا وێنەی (Lightbox) */
         .lightbox {
             display: none;
             position: fixed;
             z-index: 9999;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
+            inset: 0;
             background: rgba(0, 0, 0, 0.92);
             justify-content: center;
             align-items: center;
@@ -172,7 +165,8 @@
         }
         .lightbox-close {
             position: absolute;
-            top: 20px; right: 25px;
+            top: 20px;
+            right: 25px;
             color: white;
             font-size: 2.2rem;
             cursor: pointer;
@@ -285,19 +279,14 @@
 
     <div class="gallery-grid" id="gallery">
         <div class="gallery-item" data-category="survey" onclick="openLightbox(this.querySelector('img').src)">
-            <img src="project1.jpg" alt="کارێ مە">
+            <img src="work1.jpg" alt="ڕووپێڤان">
         </div>
         <div class="gallery-item" data-category="contracting" onclick="openLightbox(this.querySelector('img').src)">
-            <img src="project2.jpg" alt="کارێ مە">
+            <img src="work2.jpg" alt="مقاولات">
         </div>
         <div class="gallery-item" data-category="design" onclick="openLightbox(this.querySelector('img').src)">
-            <img src="project3.jpg" alt="کارێ مە">
+            <img src="work3.jpg" alt="دیزاینا 3D">
         </div>
-        <!-- بۆ زێدەکرنا وێنێن دی، بتنێ ئەڤ دێرا خوارێ کۆپی بکە و ناڤێ وێنێ بگۆهۆڕە (survey / contracting / design):
-        <div class="gallery-item" data-category="design" onclick="openLightbox(this.querySelector('img').src)">
-            <img src="project4.jpg" alt="کارێ مە">
-        </div>
-        -->
     </div>
 
     <div class="contact-box">
@@ -329,24 +318,61 @@
 </footer>
 
 <script>
-    function filterGallery(category, btn) {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+    let activeCategory = 'all';
+
+    function applyFilter() {
         document.querySelectorAll('.gallery-item').forEach(item => {
-            if (category === 'all' || item.dataset.category === category) {
-                item.classList.remove('hide');
-            } else {
-                item.classList.add('hide');
-            }
+            const cat = item.dataset.category || 'all';
+            item.classList.toggle('hide', activeCategory !== 'all' && cat !== activeCategory);
         });
     }
+
+    function filterGallery(category, btn) {
+        activeCategory = category;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilter();
+    }
+
     function openLightbox(src) {
         document.getElementById('lightbox-img').src = src;
         document.getElementById('lightbox').classList.add('active');
     }
+
     function closeLightbox() {
         document.getElementById('lightbox').classList.remove('active');
     }
+
+    (function loadFolderImages() {
+        const gallery = document.getElementById('gallery');
+        if (!gallery) return;
+        const folder = 'images/';
+        const prefix = 'work';
+        const maxCount = 30;
+        const exts = ['jpg', 'jpeg', 'png', 'webp'];
+
+        for (let i = 1; i <= maxCount; i++) {
+            let loaded = false;
+            (function tryExt(idx) {
+                if (loaded || idx >= exts.length) return;
+                const src = `${folder}${prefix}${i}.${exts[idx]}`;
+                const probe = new Image();
+                probe.onload = () => {
+                    if (loaded) return;
+                    loaded = true;
+                    const div = document.createElement('div');
+                    div.className = 'gallery-item';
+                    div.dataset.category = 'design';
+                    div.onclick = () => openLightbox(src);
+                    div.innerHTML = `<img src="${src}" alt="کارێ ${i}" loading="lazy">`;
+                    gallery.appendChild(div);
+                    applyFilter();
+                };
+                probe.onerror = () => tryExt(idx + 1);
+                probe.src = src;
+            })(0);
+        }
+    })();
 </script>
 
 </body>
