@@ -16,9 +16,7 @@
             --card-bg: #ffffff;
             --text: #334155;
         }
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
         body {
             font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
             margin: 0;
@@ -26,53 +24,54 @@
             color: var(--text);
             line-height: 1.8;
         }
-        /* سەرپەل دگەل باکگراوند و فیلتەرێ تاریک */
+        /* سەرپەل دگەل باکگراوندێ ڕۆن و جوان */
         header {
-            background: linear-gradient(rgba(15, 23, 42, 0.80), rgba(15, 23, 42, 0.88)),
+            background: linear-gradient(rgba(15, 23, 42, 0.42), rgba(15, 23, 42, 0.62)),
                         url('background.jpeg') center/cover no-repeat;
             color: white;
             text-align: center;
-            padding: 70px 20px;
+            padding: 100px 20px;
             border-bottom: 5px solid var(--accent);
         }
-        /* شێوازێ نوی و پاقژ یێ لۆگۆیێ نڤیسینگەهێ */
         .logo {
-            width: 140px;
-            height: 140px;
+            width: 145px;
+            height: 145px;
             object-fit: cover;
             border-radius: 50%;
             background-color: #000000;
             padding: 0;
             margin-bottom: 20px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
             border: 3px solid var(--accent);
         }
         header h1 {
             margin: 0 0 10px;
-            font-size: 2.1rem;
+            font-size: 2.2rem;
             font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.65);
         }
         header p {
             margin: 0;
-            color: #e2e8f0;
-            font-size: 1.05rem;
+            color: #f8fafc;
+            font-size: 1.1rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.65);
         }
         .container {
-            max-width: 1050px;
-            margin: 40px auto;
+            max-width: 1100px;
+            margin: 45px auto;
             padding: 0 20px;
         }
         .section-title {
             text-align: center;
             color: var(--primary);
-            font-size: 1.6rem;
+            font-size: 1.7rem;
             font-weight: 700;
             margin-bottom: 25px;
         }
         .section-title::after {
             content: "";
             display: block;
-            width: 60px;
+            width: 65px;
             height: 4px;
             background: var(--accent);
             margin: 8px auto 0;
@@ -82,7 +81,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 20px;
-            margin-bottom: 45px;
+            margin-bottom: 50px;
         }
         .card {
             background: var(--card-bg);
@@ -96,46 +95,98 @@
             transform: translateY(-5px);
             border-top-color: var(--accent);
         }
-        .card h3 {
-            color: var(--primary);
-            margin-top: 0;
-            font-weight: 700;
+        .card h3 { color: var(--primary); margin-top: 0; font-weight: 700; }
+
+        /* دوگمەیێن فلترکرنا وێنان */
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
         }
-        /* پشکا گەلەرییا وێنێن کاران */
+        .filter-btn {
+            background: #e2e8f0;
+            color: var(--primary);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* جهێ تایبەت یێ وێنێن کاران */
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 18px;
-            margin-bottom: 45px;
+            margin-bottom: 50px;
         }
         .gallery-item {
             background: var(--card-bg);
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            transition: transform 0.25s ease;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.09);
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
         .gallery-item:hover {
-            transform: translateY(-5px);
+            transform: translateY(-6px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.16);
         }
         .gallery-item img {
             width: 100%;
-            height: 250px;
+            height: 260px;
             object-fit: cover;
             display: block;
             background-color: #e2e8f0;
         }
+        .gallery-item.hide { display: none; }
+
+        /* پەنجەرەیا مەزنکرنا وێنەی (Lightbox) */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img {
+            max-width: 95%;
+            max-height: 90vh;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(255,255,255,0.15);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px; right: 25px;
+            color: white;
+            font-size: 2.2rem;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
         .contact-box {
             background: var(--primary);
             color: white;
             text-align: center;
             padding: 40px 20px;
-            border-radius: 12px;
+            border-radius: 14px;
         }
-        .contact-box h2 {
-            margin-top: 0;
-            color: white;
-        }
+        .contact-box h2 { margin-top: 0; color: white; }
         .location-badge {
             display: inline-block;
             background: rgba(255, 255, 255, 0.12);
@@ -160,16 +211,10 @@
             text-decoration: none;
             border-radius: 8px;
             font-weight: 600;
-            transition: opacity 0.2s ease;
-        }
-        .btn:hover {
-            opacity: 0.9;
         }
         .btn-whatsapp { background: var(--whatsapp); }
         .btn-call { background: #2563eb; }
         .btn-email { background: var(--accent); }
-        
-        /* سۆشیال میدیا */
         .social-links {
             display: flex;
             flex-wrap: wrap;
@@ -188,16 +233,10 @@
             font-size: 0.95rem;
             font-weight: 600;
             direction: ltr;
-            transition: transform 0.2s ease, opacity 0.2s ease;
-        }
-        .social-btn:hover {
-            transform: translateY(-2px);
-            opacity: 0.92;
         }
         .btn-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
         .btn-tiktok { background: #000000; border: 1px solid #334155; }
         .btn-snapchat { background: #fffc00; color: #0f172a; }
-
         footer {
             text-align: center;
             padding: 20px;
@@ -237,12 +276,27 @@
     </div>
 
     <h2 class="section-title">چەندین کارێن مە</h2>
-    <div class="gallery-grid">
-        <div class="gallery-item"><img src="project1.jpg" alt="کارێ مە"></div>
-        <div class="gallery-item"><img src="project2.jpg" alt="کارێ مە"></div>
-        <div class="gallery-item"><img src="project3.jpg" alt="کارێ مە"></div>
-        <!-- بۆ زێدەکرنا هەر وێنەیەکێ نوی، ئەڤ دێرا خوارێ کۆپی بکە و ناڤێ وێنێ بگۆهۆڕە:
-        <div class="gallery-item"><img src="project4.jpg" alt="کارێ مە"></div>
+    <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterGallery('all', this)">هەمی</button>
+        <button class="filter-btn" onclick="filterGallery('survey', this)">ڕووپێڤان</button>
+        <button class="filter-btn" onclick="filterGallery('contracting', this)">مقاولات</button>
+        <button class="filter-btn" onclick="filterGallery('design', this)">دیزاینا 3D</button>
+    </div>
+
+    <div class="gallery-grid" id="gallery">
+        <div class="gallery-item" data-category="survey" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="project1.jpg" alt="کارێ مە">
+        </div>
+        <div class="gallery-item" data-category="contracting" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="project2.jpg" alt="کارێ مە">
+        </div>
+        <div class="gallery-item" data-category="design" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="project3.jpg" alt="کارێ مە">
+        </div>
+        <!-- بۆ زێدەکرنا وێنێن دی، بتنێ ئەڤ دێرا خوارێ کۆپی بکە و ناڤێ وێنێ بگۆهۆڕە (survey / contracting / design):
+        <div class="gallery-item" data-category="design" onclick="openLightbox(this.querySelector('img').src)">
+            <img src="project4.jpg" alt="کارێ مە">
+        </div>
         -->
     </div>
 
@@ -265,9 +319,35 @@
     </div>
 </div>
 
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" src="" alt="وێنێ مەزنکری">
+</div>
+
 <footer>
     © 2027 - هەمی ماف پاراستینە بۆ نڤیسینگەها سەربەست
 </footer>
+
+<script>
+    function filterGallery(category, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            if (category === 'all' || item.dataset.category === category) {
+                item.classList.remove('hide');
+            } else {
+                item.classList.add('hide');
+            }
+        });
+    }
+    function openLightbox(src) {
+        document.getElementById('lightbox-img').src = src;
+        document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+    }
+</script>
 
 </body>
 </html>
